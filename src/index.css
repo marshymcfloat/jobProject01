@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -151,4 +151,239 @@ select:focus-visible {
 /* Tabular nums */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ── Portal Hero Scene ───────────────────────────── */
+
+/* Dark cyberpunk sky — deeper, more ominous than Concept A */
+.portal-sky {
+  background: linear-gradient(
+    180deg,
+    hsl(260 40% 3%) 0%,
+    hsl(270 50% 6%) 30%,
+    hsl(280 60% 10%) 55%,
+    hsl(290 50% 14%) 75%,
+    hsl(300 40% 12%) 100%
+  );
+}
+
+/* Starfield — subtle, dimmer for the dark vibe */
+.portal-stars {
+  background-image:
+    radial-gradient(1px 1px at 8% 10%, hsl(0 0% 100% / 0.7) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 20% 5%, hsl(0 0% 100% / 0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 33% 16%, hsl(180 100% 80% / 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 50% 3%, hsl(0 0% 100% / 0.6) 50%, transparent 50%),
+    radial-gradient(1px 1px at 65% 12%, hsl(280 100% 80% / 0.4) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 78% 8%, hsl(0 0% 100% / 0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 90% 18%, hsl(0 0% 100% / 0.6) 50%, transparent 50%),
+    radial-gradient(1px 1px at 12% 28%, hsl(180 100% 80% / 0.3) 50%, transparent 50%),
+    radial-gradient(1px 1px at 42% 22%, hsl(0 0% 100% / 0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 58% 30%, hsl(280 100% 80% / 0.3) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 85% 25%, hsl(0 0% 100% / 0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 95% 14%, hsl(0 0% 100% / 0.6) 50%, transparent 50%);
+  animation: portal-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes portal-twinkle {
+  0%   { opacity: 0.3; }
+  50%  { opacity: 0.7; }
+  100% { opacity: 0.4; }
+}
+
+/* ── Mountain Silhouettes (darker for portal) ──── */
+.portal-mountains {
+  /* Fade bottom edge so mountains blend into the grid/sky seamlessly */
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+.portal-mountains::before,
+.portal-mountains::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Back range — slightly lighter purple for depth */
+.portal-mountains::before {
+  background: hsl(270 50% 8%);
+  clip-path: polygon(
+    0% 100%, 0% 60%,
+    8% 45%, 15% 25%, 22% 50%,
+    30% 35%, 38% 15%, 45% 40%,
+    52% 30%, 58% 10%, 65% 35%,
+    72% 25%, 80% 45%, 88% 20%,
+    95% 40%, 100% 55%, 100% 100%
+  );
+}
+
+/* Front range — nearly black, shorter */
+.portal-mountains::after {
+  background: hsl(275 40% 5%);
+  clip-path: polygon(
+    0% 100%, 0% 70%,
+    10% 55%, 18% 65%, 25% 45%,
+    35% 60%, 42% 40%, 50% 55%,
+    60% 45%, 68% 60%, 75% 50%,
+    82% 65%, 90% 50%, 100% 65%,
+    100% 100%
+  );
+}
+
+/* ── Portal Logo + Glow (with yellow accent) ───── */
+.portal-logo-img {
+  /* Static glow — no animated filter, GPU-friendly */
+  filter:
+    drop-shadow(0 0 20px hsl(180 100% 50% / 0.6))
+    drop-shadow(0 0 45px hsl(280 100% 60% / 0.4))
+    drop-shadow(0 0 70px hsl(67 100% 50% / 0.25));
+  /* Only animate transform (compositor-only) */
+  animation: portal-logo-breathe 2.5s ease-in-out infinite;
+}
+
+@keyframes portal-logo-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.03); }
+}
+
+/* ── Wavy Shockwave Rings ──────────────────────── */
+.portal-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+  /* Static wavy shape — no border-radius animation */
+  border-radius: 42% 58% 45% 55% / 55% 42% 58% 45%;
+  border: 2px solid hsl(180 100% 50% / 0.6);
+  /* Only animate transform + opacity (compositor-only) */
+  will-change: transform, opacity;
+  animation: ring-expand 3s ease-out infinite;
+}
+
+.portal-ring:nth-child(2) {
+  animation-delay: 0.6s;
+  border-radius: 55% 45% 52% 48% / 45% 55% 48% 52%;
+  border-color: hsl(260 100% 65% / 0.5);
+}
+
+/* Ring 3 — YELLOW (brand color!) */
+.portal-ring:nth-child(3) {
+  animation-delay: 1.2s;
+  border-radius: 48% 52% 58% 42% / 52% 48% 42% 58%;
+  border-color: hsl(67 100% 50% / 0.5);
+}
+
+/* Ring 4 — magenta */
+.portal-ring:nth-child(4) {
+  animation-delay: 1.8s;
+  border-radius: 56% 44% 47% 53% / 44% 56% 53% 47%;
+  border-color: hsl(320 100% 55% / 0.45);
+}
+
+/* Ring 5 — YELLOW (second brand ring) */
+.portal-ring:nth-child(5) {
+  animation-delay: 2.4s;
+  border-radius: 44% 56% 50% 50% / 56% 44% 50% 50%;
+  border-color: hsl(67 100% 50% / 0.35);
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(25);
+    opacity: 0;
+  }
+}
+
+/* ── Ambient radial glow (with yellow warmth) ──── */
+.portal-ambient {
+  background:
+    radial-gradient(
+      ellipse 40% 50% at 50% 40%,
+      hsl(280 80% 30% / 0.3) 0%,
+      hsl(260 60% 15% / 0.15) 40%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 25% 30% at 50% 42%,
+      hsl(67 100% 50% / 0.06) 0%,
+      transparent 60%
+    );
+}
+
+/* ── Perspective Grid Floor (yellow + purple) ──── */
+.portal-grid-wrapper {
+  perspective: 400px;
+  perspective-origin: 50% 0%;
+}
+
+.portal-grid {
+  transform: rotateX(75deg);
+  transform-origin: 50% 0%;
+  will-change: background-position;
+  background-image:
+    /* Horizontal lines — purple */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 38px,
+      hsl(280 100% 60% / 0.35) 38px,
+      hsl(280 100% 60% / 0.35) 40px
+    ),
+    /* Vertical lines — yellow/lime accent */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 78px,
+      hsl(67 100% 50% / 0.25) 78px,
+      hsl(67 100% 50% / 0.25) 80px
+    );
+  background-size: 80px 40px;
+  animation: grid-scroll-inward 1.5s linear infinite;
+}
+
+@keyframes grid-scroll-inward {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 -40px; }
+}
+
+@media (min-width: 1600px) {
+  .portal-grid-wrapper {
+    perspective: 550px;
+  }
+}
+
+/* ── Neon Text Glow ────────────────────────────── */
+.portal-neon-text {
+  text-shadow:
+    0 0 8px hsl(0 0% 100% / 0.15),
+    0 0 20px hsl(280 100% 60% / 0.08);
+}
+
+.portal-neon-text--primary {
+  text-shadow:
+    0 0 10px hsl(67 100% 50% / 0.4),
+    0 0 30px hsl(67 100% 50% / 0.25),
+    0 0 60px hsl(67 100% 50% / 0.15);
+}
+
+/* ── Scanline overlay for CRT feel ─────────────── */
+.portal-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(0 0% 0% / 0.06) 2px,
+    hsl(0 0% 0% / 0.06) 4px
+  );
+  pointer-events: none;
 }
