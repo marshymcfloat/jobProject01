@@ -95,7 +95,7 @@ function ServiceRow({
             {service.title}
           </h3>
 
-          {/* Description + Tags — hidden by default, slide in on hover */}
+          {/* Description + Tags — always visible on mobile, hover-reveal on desktop */}
           <div className="service-info md:max-w-xs lg:max-w-sm shrink-0">
             <p className="font-body text-sm font-light leading-relaxed text-muted-foreground group-hover:text-background/70 transition-colors duration-300 mb-3">
               {service.description}
@@ -116,7 +116,7 @@ function ServiceRow({
           <a
             href="#contact"
             onClick={scrollToContact}
-            className="font-mono text-[10px] tracking-[0.2em] uppercase border-2 border-foreground px-5 py-3 text-foreground group-hover:border-background group-hover:text-background hover:!bg-background hover:!text-primary transition-all duration-300 active:scale-[0.98] shrink-0 self-start md:self-center"
+            className="font-mono text-[10px] tracking-[0.2em] uppercase border-2 border-foreground px-5 py-3 text-foreground group-hover:border-background group-hover:text-background hover:!bg-background hover:!text-primary transition-all duration-300 active:scale-[0.98] shrink-0 self-end md:self-center"
           >
             Inquire →
           </a>

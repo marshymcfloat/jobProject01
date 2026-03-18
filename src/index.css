@@ -444,15 +444,20 @@ select:focus-visible {
   transform: scale(1);
 }
 
-/* Description slides up on hover */
+/* Description — visible on mobile, hover-reveal on desktop */
 .service-info {
-  opacity: 0;
-  transform: translateY(10px);
   transition: opacity 0.35s ease, transform 0.35s ease;
   transition-delay: 0.15s;
 }
 
-.service-row:hover .service-info {
-  opacity: 1;
-  transform: translateY(0);
+@media (min-width: 768px) {
+  .service-info {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .service-row:hover .service-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
