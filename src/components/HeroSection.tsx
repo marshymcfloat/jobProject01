@@ -136,7 +136,7 @@ export default function HeroSection() {
 
         {/* ── Top: Label ── */}
         <div className="hero-label font-mono text-[0.65rem] md:text-xs tracking-[0.4em] text-primary mb-6 md:mb-8 uppercase">
-          Philadelphia — Est. 1997
+          Philadelphia — Since 1997
         </div>
 
         {/* ── Headline: single horizontal line on desktop, stacked on mobile ── */}
@@ -177,13 +177,13 @@ export default function HeroSection() {
         {/* ── Below portal: description ── */}
         <p className="hero-sub font-body text-sm md:text-base font-light tracking-wide text-muted-foreground max-w-lg mb-8 leading-relaxed">
           <span className="hidden md:inline">
-            Jay Rockwell Entertainment delivers DJ services, sound system
-            installation, and lighting design for clubs, bars, and entertainment
-            venues across Philadelphia.
+            Lighting, sound, and DJ services for clubs, bars, and events
+            in Philadelphia. Sound system installation, effects lighting,
+            and club &amp; bar design concepts.
           </span>
           <span className="md:hidden">
-            DJ services, sound &amp; lighting design for clubs and venues across
-            Philadelphia.
+            DJ services, sound installation &amp; effects lighting for
+            clubs, bars, and events in Philadelphia.
           </span>
         </p>
 
@@ -208,19 +208,19 @@ export default function HeroSection() {
         <div className="hero-stats flex items-center gap-8 md:gap-12">
           <div className="hero-stat text-center">
             <div className="font-display text-2xl md:text-3xl text-foreground leading-none mb-1">
-              500<span className="text-primary">+</span>
+              1997<span className="text-primary">.</span>
             </div>
             <div className="font-mono text-[0.55rem] tracking-[0.2em] text-muted-foreground uppercase">
-              Events
+              Since
             </div>
           </div>
           <div className="w-px h-8 bg-border" />
           <div className="hero-stat text-center">
             <div className="font-display text-2xl md:text-3xl text-foreground leading-none mb-1">
-              27<span className="text-primary">yr</span>
+              4<span className="text-primary">x</span>
             </div>
             <div className="font-mono text-[0.55rem] tracking-[0.2em] text-muted-foreground uppercase">
-              Experience
+              Services
             </div>
           </div>
           <div className="w-px h-8 bg-border" />

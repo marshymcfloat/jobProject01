@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Music } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const FOOTER_LINKS = [
   { label: "Home", href: "#home" },
@@ -20,46 +21,67 @@ export default function FooterSection() {
   return (
     <footer className="bg-background border-t-2 border-border">
       <div className="max-w-site mx-auto section-pad py-16 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-          {/* Column 1: Navigation */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+          {/* Column 1: Brand */}
           <div>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
-              Navigation
-            </span>
-            <div className="space-y-3">
-              {FOOTER_LINKS.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => scrollToId(link.href)}
-                  className="block font-display text-sm tracking-widest uppercase hover:text-primary transition-colors"
+            <div className="flex items-center gap-3 mb-4">
+              <img src={logo} alt="Jay Rockwell Entertainment" className="h-12 w-12 object-contain" loading="lazy" />
+              <div>
+                <span className="font-display text-lg tracking-[0.25em] uppercase text-primary leading-tight block">
+                  Jay Rockwell
+                </span>
+                <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary/60">
+                  Entertainment
+                </span>
+              </div>
+            </div>
+            <p className="font-mono text-xs text-muted-foreground leading-relaxed">
+              Concepts In Lighting &amp; Sound. DJ services, sound installation, effects lighting, and club &amp; bar design concepts in Philadelphia.
+            </p>
+          </div>
+
+          {/* Navigation + Contact side-by-side on mobile */}
+          <div className="col-span-1 md:col-span-2 grid grid-cols-3 gap-6 md:gap-8">
+            {/* Navigation */}
+            <div>
+              <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
+                Navigation
+              </span>
+              <div className="space-y-3">
+                {FOOTER_LINKS.map((link) => (
+                  <button
+                    key={link.label}
+                    onClick={() => scrollToId(link.href)}
+                    className="block font-display text-sm tracking-widest uppercase hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact — spans 2 cols for more room */}
+            <div className="col-span-2">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
+                Contact
+              </span>
+              <div className="space-y-3 font-mono text-[10px] sm:text-xs text-muted-foreground">
+                <p>1820 E Glenwood Ave</p>
+                <p>Philadelphia, PA 19134</p>
+                <a href="tel:2674561405" className="block hover:text-primary transition-colors">
+                  (267) 456-1405
+                </a>
+                <a
+                  href="mailto:jayrockwellentertainment@aol.com"
+                  className="block hover:text-primary transition-colors break-all"
                 >
-                  {link.label}
-                </button>
-              ))}
+                  jayrockwellentertainment@aol.com
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Column 2: Contact */}
-          <div>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
-              Contact
-            </span>
-            <div className="space-y-3 font-mono text-xs text-muted-foreground">
-              <p>1820 E Glenwood Ave</p>
-              <p>Philadelphia, PA 19134</p>
-              <a href="tel:2674561405" className="block hover:text-primary transition-colors">
-                (267) 456-1405
-              </a>
-              <a
-                href="mailto:jayrockwellentertainment@aol.com"
-                className="block hover:text-primary transition-colors break-all"
-              >
-                jayrockwellentertainment@aol.com
-              </a>
-            </div>
-          </div>
-
-          {/* Column 3: Social */}
+          {/* Column 4: Social */}
           <div>
             <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
               Social
@@ -99,7 +121,7 @@ export default function FooterSection() {
 
       {/* Bottom Bar */}
       <div className="border-t-2 border-border">
-        <div className="max-w-site mx-auto section-pad py-4 flex flex-col md:flex-row items-center justify-between gap-2">
+        <div className="max-w-site mx-auto section-pad py-4 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
           <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
             © 2026 Jay Rockwell Entertainment Concepts In Lighting & Sound. All rights reserved.
           </span>

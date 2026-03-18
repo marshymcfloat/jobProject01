@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -58,12 +56,15 @@
     @apply border-border;
   }
 
+  html, body {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: 'Space Grotesk', sans-serif;
     text-wrap: pretty;
     line-height: 1.6;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -98,6 +99,42 @@
 
 .animate-marquee {
   animation: marquee 20s linear infinite;
+}
+
+/* Gallery double marquee */
+@keyframes gallery-scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes gallery-scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-gallery-scroll-left {
+  animation: gallery-scroll-left 40s linear infinite;
+}
+
+.animate-gallery-scroll-right {
+  animation: gallery-scroll-right 40s linear infinite;
+}
+
+.animate-gallery-scroll-left:hover,
+.animate-gallery-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* Gallery images: dimmed + grayscale by default, full color on hover */
+.animate-gallery-scroll-left img,
+.animate-gallery-scroll-right img {
+  filter: grayscale(0.7) brightness(0.5);
+  transition: filter 0.4s ease, transform 0.3s ease;
+}
+
+.animate-gallery-scroll-left button:hover img,
+.animate-gallery-scroll-right button:hover img {
+  filter: grayscale(0) brightness(1);
 }
 
 /* Glitch effect */
@@ -401,7 +438,8 @@ select:focus-visible {
   transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.service-row:hover .service-flood {
+.service-row:hover .service-flood,
+.service-selected .service-flood {
   clip-path: circle(150% at var(--splash-x) var(--splash-y));
 }
 
@@ -440,7 +478,8 @@ select:focus-visible {
   transition-delay: 0.18s;
 }
 
-.service-row:hover .service-blob {
+.service-row:hover .service-blob,
+.service-selected .service-blob {
   transform: scale(1);
 }
 
@@ -456,8 +495,30 @@ select:focus-visible {
     transform: translateY(10px);
   }
 
-  .service-row:hover .service-info {
+  .service-row:hover .service-info,
+  .service-selected .service-info {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Selected state text color inversions (mirrors group-hover) */
+.service-selected span,
+.service-selected h3,
+.service-selected p {
+  color: hsl(var(--background)) !important;
+}
+
+.service-selected .service-info p {
+  color: hsl(var(--background) / 0.7) !important;
+}
+
+.service-selected .service-info span {
+  color: hsl(var(--background) / 0.6) !important;
+  border-color: hsl(var(--background) / 0.3) !important;
+}
+
+.service-selected a {
+  color: hsl(var(--background)) !important;
+  border-color: hsl(var(--background)) !important;
 }

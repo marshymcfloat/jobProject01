@@ -14,6 +14,7 @@ export default function ContactSection() {
     venue: "",
     service: "",
     message: "",
+    consent: false,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -35,7 +36,7 @@ export default function ContactSection() {
               Contact
             </h2>
             <p className="font-body text-sm text-muted-foreground leading-relaxed mb-12 max-w-md">
-              Get in touch to discuss your venue, project, or event requirements.
+              Get in touch to ask about services or book a project.
             </p>
 
             <div className="space-y-6">
@@ -148,6 +149,19 @@ export default function ContactSection() {
                   placeholder="Tell us about your project…"
                 />
               </div>
+
+              <label className="flex items-start gap-3 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  required
+                  checked={formData.consent}
+                  onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                  className="mt-0.5 w-4 h-4 shrink-0 appearance-none border-2 border-border checked:bg-primary checked:border-primary cursor-pointer transition-colors"
+                />
+                <span className="font-mono text-[10px] tracking-wide text-muted-foreground leading-relaxed">
+                  I consent to having Jay Rockwell Entertainment collect and store the information submitted in this form. Your data will only be used to respond to your inquiry.
+                </span>
+              </label>
 
               <button
                 type="submit"

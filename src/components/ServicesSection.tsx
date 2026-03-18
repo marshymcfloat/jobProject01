@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 const SERVICES = [
   {
@@ -6,39 +6,41 @@ const SERVICES = [
     number: "01",
     title: "DJ Services",
     description:
-      "Club DJ performances, bar and nightlife events, entertainment bookings. Professional DJ presence rooted in 25+ years of Philadelphia nightlife experience.",
-    tags: ["Nightlife", "Club Events", "Entertainment"],
+      "DJ services for clubs, bars, and entertainment settings. Live music support for venue nights, parties, and other event-based work.",
+    tags: ["Club DJ", "Bar & Nightlife", "Entertainment"],
   },
   {
     id: "sound-installation",
     number: "02",
     title: "Sound Systems",
     description:
-      "Professional sound system installation, venue audio setup, and sound system planning and configuration for clubs, bars, and entertainment venues.",
-    tags: ["Pro Audio", "Venue Setup", "Configuration"],
+      "Sound system installation for venues that need dependable audio setup and performance. Professional sound built into the venue.",
+    tags: ["Pro Audio", "Venue Setup", "Sound Planning"],
   },
   {
     id: "effects-lighting",
     number: "03",
     title: "Effects Lighting",
     description:
-      "Effects lighting design, venue lighting setup, and lighting for nightlife environments. Creating atmosphere through controlled light.",
-    tags: ["Atmosphere", "LED", "Venue Lighting"],
+      "Lighting services for clubs, bars, and entertainment environments. Practical effects lighting that supports the venue atmosphere and live entertainment experience.",
+    tags: ["Effects Lighting", "Venue Lighting", "Nightlife"],
   },
   {
     id: "design-concepts",
     number: "04",
     title: "Venue Design",
     description:
-      "Club and bar concept development, sound and lighting layout planning, atmosphere and experience design for entertainment venues.",
-    tags: ["Concept Dev", "Layout", "Experience"],
+      "Concept support for new or updated club and bar spaces. Planning around sound, lighting, and overall entertainment setup.",
+    tags: ["Club Concepts", "Bar Design", "Layout"],
   },
 ];
 
 function ServiceRow({
   service,
+  isSelected,
 }: {
   service: (typeof SERVICES)[number];
+  isSelected: boolean;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
 
@@ -54,6 +56,14 @@ function ServiceRow({
     },
     []
   );
+
+  /* When selected via nav, set splash origin to center */
+  useEffect(() => {
+    if (isSelected && rowRef.current) {
+      rowRef.current.style.setProperty("--splash-x", "50%");
+      rowRef.current.style.setProperty("--splash-y", "50%");
+    }
+  }, [isSelected]);
 
   const scrollToContact = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -71,11 +81,17 @@ function ServiceRow({
     <div
       ref={rowRef}
       id={service.id}
-      className="service-item service-row group relative overflow-hidden cursor-pointer"
+      className={`service-item service-row group relative overflow-hidden cursor-pointer ${
+        isSelected ? "service-selected" : ""
+      }`}
       onMouseEnter={handleMouseEnter}
     >
       {/* Yellow ink flood — expands from cursor on hover */}
       <div className="service-flood absolute inset-0 bg-primary z-0" />
+      {/* Grid texture overlay — visible on hover/selected */}
+      <div className={`absolute inset-0 z-[1] grid-overlay group-hover:opacity-30 transition-opacity duration-500 pointer-events-none ${
+        isSelected ? "opacity-30" : "opacity-0"
+      }`} />
 
       {/* Ink splatter blobs — decorative chaos */}
       <div className="service-blob service-blob-1 absolute z-0" />
@@ -131,6 +147,21 @@ function ServiceRow({
 
 export default function ServicesSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  /* Listen for service-select events from Navigation */
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      setSelectedId(id);
+
+      /* Auto-clear after 3 seconds */
+      setTimeout(() => setSelectedId(null), 3000);
+    };
+
+    window.addEventListener("service-select", handler);
+    return () => window.removeEventListener("service-select", handler);
+  }, []);
 
   useEffect(() => {
     import("gsap").then((gsap) => {
@@ -181,7 +212,11 @@ export default function ServicesSection() {
       {/* Service rows — full bleed */}
       <div className="border-t border-border">
         {SERVICES.map((service) => (
-          <ServiceRow key={service.id} service={service} />
+          <ServiceRow
+            key={service.id}
+            service={service}
+            isSelected={selectedId === service.id}
+          />
         ))}
       </div>
 
@@ -189,7 +224,7 @@ export default function ServicesSection() {
       <div className="section-pad mt-24">
         <div className="max-w-site mx-auto border-2 border-primary p-6 md:p-10 text-center">
           <span className="font-display text-3xl md:text-5xl lg:text-6xl uppercase text-primary tracking-wider">
-            25 Years of Sound & Light
+            Concepts In Lighting & Sound
           </span>
         </div>
       </div>
