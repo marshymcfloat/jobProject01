@@ -1,0 +1,113 @@
+import { Facebook, Instagram, Music } from "lucide-react";
+
+const FOOTER_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+];
+
+function scrollToId(id: string) {
+  const el = document.getElementById(id.replace("#", ""));
+  if (el) {
+    const top = el.getBoundingClientRect().top + window.scrollY - 100;
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+}
+
+export default function FooterSection() {
+  return (
+    <footer className="bg-background border-t-2 border-border">
+      <div className="max-w-site mx-auto section-pad py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+          {/* Column 1: Navigation */}
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
+              Navigation
+            </span>
+            <div className="space-y-3">
+              {FOOTER_LINKS.map((link) => (
+                <button
+                  key={link.label}
+                  onClick={() => scrollToId(link.href)}
+                  className="block font-display text-sm tracking-widest uppercase hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 2: Contact */}
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
+              Contact
+            </span>
+            <div className="space-y-3 font-mono text-xs text-muted-foreground">
+              <p>1820 E Glenwood Ave</p>
+              <p>Philadelphia, PA 19134</p>
+              <a href="tel:2674561405" className="block hover:text-primary transition-colors">
+                (267) 456-1405
+              </a>
+              <a
+                href="mailto:jayrockwellentertainment@aol.com"
+                className="block hover:text-primary transition-colors break-all"
+              >
+                jayrockwellentertainment@aol.com
+              </a>
+            </div>
+          </div>
+
+          {/* Column 3: Social */}
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase block mb-6">
+              Social
+            </span>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://www.facebook.com/JayRockwellEntertainment/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="border-2 border-border p-3 hover:border-primary hover:text-primary transition-all duration-150"
+              >
+                <Facebook size={18} />
+              </a>
+              <a
+                href="https://www.instagram.com/djjayrockwell/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="border-2 border-border p-3 hover:border-primary hover:text-primary transition-all duration-150"
+              >
+                <Instagram size={18} />
+              </a>
+              <a
+                href="https://soundcloud.com/djjayrockwell"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SoundCloud"
+                className="border-2 border-border p-3 hover:border-primary hover:text-primary transition-all duration-150"
+              >
+                <Music size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t-2 border-border">
+        <div className="max-w-site mx-auto section-pad py-4 flex flex-col md:flex-row items-center justify-between gap-2">
+          <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
+            © 2026 Jay Rockwell Entertainment Concepts In Lighting & Sound. All rights reserved.
+          </span>
+          <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
+            Triangle Building, 1820 E Glenwood Ave, Philadelphia, PA 19134
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
