@@ -387,3 +387,72 @@ select:focus-visible {
   );
   pointer-events: none;
 }
+
+/* ── Services: Ink Flood Takeover ────────────────── */
+
+.service-row {
+  --splash-x: 50%;
+  --splash-y: 50%;
+}
+
+/* Yellow flood — clip-path expands from cursor position on hover */
+.service-flood {
+  clip-path: circle(0% at var(--splash-x) var(--splash-y));
+  transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-row:hover .service-flood {
+  clip-path: circle(150% at var(--splash-x) var(--splash-y));
+}
+
+/* Ink splatter blobs — scale in on hover with staggered delays */
+.service-blob {
+  background: hsl(var(--primary));
+  border-radius: 42% 58% 45% 55% / 55% 42% 58% 45%;
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-blob-1 {
+  width: 120px;
+  height: 100px;
+  top: -30px;
+  right: 15%;
+  border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%;
+  transition-delay: 0.05s;
+}
+
+.service-blob-2 {
+  width: 80px;
+  height: 70px;
+  bottom: -20px;
+  left: 25%;
+  border-radius: 45% 55% 50% 50% / 60% 40% 55% 45%;
+  transition-delay: 0.12s;
+}
+
+.service-blob-3 {
+  width: 60px;
+  height: 55px;
+  top: 10%;
+  right: 35%;
+  border-radius: 50% 50% 42% 58% / 48% 52% 55% 45%;
+  transition-delay: 0.18s;
+}
+
+.service-row:hover .service-blob {
+  transform: scale(1);
+}
+
+/* Description slides up on hover */
+.service-info {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition-delay: 0.15s;
+}
+
+.service-row:hover .service-info {
+  opacity: 1;
+  transform: translateY(0);
+}
